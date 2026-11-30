@@ -1,0 +1,196 @@
+default_settings: null
+behaviors:
+  Mosquito:
+    trainer_type: ppo
+    hyperparameters:
+      batch_size: 2048
+      buffer_size: 20480
+      learning_rate: 0.0003
+      beta: 0.005
+      epsilon: 0.2
+      lambd: 0.95
+      num_epoch: 3
+      shared_critic: false
+      learning_rate_schedule: linear
+      beta_schedule: linear
+      epsilon_schedule: linear
+    checkpoint_interval: 250000
+    network_settings:
+      normalize: false
+      hidden_units: 256
+      num_layers: 2
+      vis_encode_type: simple
+      memory: null
+      goal_conditioning_type: hyper
+      deterministic: false
+    reward_signals:
+      extrinsic:
+        gamma: 0.99
+        strength: 1.0
+        network_settings:
+          normalize: false
+          hidden_units: 128
+          num_layers: 2
+          vis_encode_type: simple
+          memory: null
+          goal_conditioning_type: hyper
+          deterministic: false
+    init_path: results\z0mix_s1\Mosquito\checkpoint.pt
+    keep_checkpoints: 20
+    even_checkpoints: false
+    max_steps: 3000000
+    time_horizon: 128
+    summary_freq: 20000
+    threaded: false
+    self_play: null
+    behavioral_cloning: null
+env_settings:
+  env_path: C:\MosquitoSim\builds\Main\MosquitoSim.exe
+  env_args: null
+  base_port: 9215
+  num_envs: 4
+  num_areas: 1
+  timeout_wait: 60
+  seed: 1
+  max_lifetime_restarts: 10
+  restarts_rate_limit_n: 1
+  restarts_rate_limit_period_s: 60
+engine_settings:
+  width: 84
+  height: 84
+  quality_level: 5
+  time_scale: 20.0
+  target_frame_rate: -1
+  capture_frame_rate: 60
+  no_graphics: true
+  no_graphics_monitor: false
+environment_parameters:
+  stage:
+    curriculum:
+    - value:
+        sampler_type: constant
+        sampler_parameters:
+          seed: 1
+          value: 1.0
+      name: stage
+      completion_criteria: null
+  env_split:
+    curriculum:
+    - value:
+        sampler_type: constant
+        sampler_parameters:
+          seed: 2
+          value: 0.0
+      name: env_split
+      completion_criteria: null
+  planner:
+    curriculum:
+    - value:
+        sampler_type: constant
+        sampler_parameters:
+          seed: 3
+          value: 1.0
+      name: planner
+      completion_criteria: null
+  path_guide:
+    curriculum:
+    - value:
+        sampler_type: constant
+        sampler_parameters:
+          seed: 4
+          value: 1.0
+      name: path_guide
+      completion_criteria: null
+  time_penalty:
+    curriculum:
+    - value:
+        sampler_type: constant
+        sampler_parameters:
+          seed: 5
+          value: 0.005
+      name: time_penalty
+      completion_criteria: null
+  landing_radius:
+    curriculum:
+    - value:
+        sampler_type: constant
+        sampler_parameters:
+          seed: 6
+          value: 0.02
+      name: landing_radius
+      completion_criteria: null
+  landing_speed:
+    curriculum:
+    - value:
+        sampler_type: constant
+        sampler_parameters:
+          seed: 7
+          value: 0.3
+      name: landing_speed
+      completion_criteria: null
+  feed_time:
+    curriculum:
+    - value:
+        sampler_type: constant
+        sampler_parameters:
+          seed: 8
+          value: 3.0
+      name: feed_time
+      completion_criteria: null
+  prev_stage_mix:
+    curriculum:
+    - value:
+        sampler_type: constant
+        sampler_parameters:
+          seed: 9
+          value: 0.2
+      name: prev_stage_mix
+      completion_criteria: null
+  feed_gate:
+    curriculum:
+    - value:
+        sampler_type: constant
+        sampler_parameters:
+          seed: 10
+          value: 1.0
+      name: feed_gate
+      completion_criteria: null
+  hide_hold_reward:
+    curriculum:
+    - value:
+        sampler_type: constant
+        sampler_parameters:
+          seed: 11
+          value: 0.1
+      name: hide_hold_reward
+      completion_criteria: null
+  segment_episodes:
+    curriculum:
+    - value:
+        sampler_type: constant
+        sampler_parameters:
+          seed: 12
+          value: 1.0
+      name: segment_episodes
+      completion_criteria: null
+  rule_mix:
+    curriculum:
+    - value:
+        sampler_type: constant
+        sampler_parameters:
+          seed: 13
+          value: 0.5
+      name: rule_mix
+      completion_criteria: null
+checkpoint_settings:
+  run_id: t_h2_seg_rule50_s1
+  initialize_from: z0mix_s1
+  load_model: false
+  resume: false
+  force: true
+  train_model: false
+  inference: false
+  results_dir: results
+torch_settings:
+  device: cpu
+debug: false
